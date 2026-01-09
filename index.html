@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheDroid Dev | Bio Link</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --card-bg: rgba(12, 12, 12, 0.9);
+            --accent: #AD00FF; 
+            --accent-dark: #54006B;
+            --border: rgba(173, 0, 255, 0.2);
+            --text: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at 50% 50%, #1a0029 0%, #050505 100%);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 30px;
+            padding: 60px 25px;
+            border: 1px solid var(--border);
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        /* Glow superior morado */
+        .main-card::before {
+            content: "";
+            position: absolute;
+            top: -1px; left: 0; right: 0; height: 100px;
+            background: linear-gradient(180deg, rgba(173, 0, 255, 0.3), transparent);
+            border-radius: 30px 30px 0 0;
+            pointer-events: none;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 900;
+            margin: 0 0 5px 0;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #AD00FF, #54006B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(173, 0, 255, 0.3));
+        }
+
+        .handle {
+            font-family: 'Space Mono', monospace;
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 40px;
+            display: block;
+            letter-spacing: 2px;
+        }
+
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        /* BOTONES CUSTOM */
+        .btn {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 18px;
+            border-radius: 15px;
+            color: white;
+            text-decoration: none;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Texto dentro de los botones */
+        .btn-text {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+            z-index: 2;
+        }
+
+        .btn:hover {
+            transform: scale(1.03);
+            background: rgba(173, 0, 255, 0.1);
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(173, 0, 255, 0.2);
+        }
+
+        /* Efecto de brillo al pasar el mouse */
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(173, 0, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::after {
+            left: 100%;
+        }
+
+        /* Iconos con color */
+        .btn span:first-child {
+            margin-right: 12px;
+            filter: drop-shadow(0 0 5px var(--accent));
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .tag {
+            background: #000;
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 800;
+            border: 1px solid var(--border);
+            text-transform: uppercase;
+        }
+
+        .footer {
+            margin-top: 50px;
+            font-size: 9px;
+            color: #444;
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        
+        <h1>THE DROID DEV</h1>
+        <span class="handle">@TheDroidOg</span>
+        <span class="handle">My-Biografía</span>
+
+        <div class="links-grid">
+            <a href="https://discord.gg/MWR9FAyFbH" class="btn">
+                <span class="btn-text"> DISCORD</span>
+            </a>
+            <a href="https://t.me/TheDroidOg" class="btn">
+                <span class="btn-text">TELEGRAM</span>
+            </a>
+            <a href="https://wa.me/50589652189" class="btn">
+                <span class="btn-text">WHATSAPP</span>
+            </a>
+            <a href="https://thedroid-dev.github.io/Pagina/" class="btn" style="border-style: dashed;">
+                <span class="btn-text">MI-PORTFOLIO</span>
+            </a>
+        </div>
+
+        <div class="tags">
+            <div class="tag">HTML5</div>
+            <div class="tag">JS_ES6</div>
+            <div class="tag">JAVA_PAPER</div>
+            <div class="tag">MYSQL</div>
+            <div class="tag">DOCKER</div>
+        </div>
+
+        <div class="footer">
+            THEDROID // DROIP_ONLINE
+        </div>
+    </div>
+
+</body>
+</html>
